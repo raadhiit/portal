@@ -1,0 +1,47 @@
+@php
+    $siteName = $site['name'] ?? 'Portal Karyawan';
+    $logo = $site['logo_url'] ?? asset('images/gandasari-logo.png');
+    $v = fn (string $f) => asset($f).'?v='.@filemtime(public_path($f));
+@endphp
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@yield('title', 'Beranda') &middot; {{ $siteName }}</title>
+@stack('meta')
+<link rel="stylesheet" href="{{ $v('css/site.css') }}">
+<script src="{{ $v('js/site.js') }}"></script>
+</head>
+<body>
+@include('partials.icons')
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="logo" href="{{ route('home') }}" aria-label="Beranda, {{ $siteName }}"><img src="{{ $logo }}" alt=""><span>{{ $siteName }}</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
+      <a href="{{ route('announcements.index') }}" @if (request()->routeIs('announcements.*')) aria-current="page" @endif>Pengumuman</a>
+      <a href="{{ route('policies.index') }}" @if (request()->routeIs('policies.*')) aria-current="page" @endif>HR Policy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pg" id="main">
+@yield('content')
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <p>&copy; {{ date('Y') }} {{ $siteName }}</p>
+    @if (! empty($site['hr_contact_email']))
+      <p>Butuh bantuan? Hubungi HR:
+        <a href="mailto:{{ $site['hr_contact_email'] }}">{{ $site['hr_contact_email'] }}</a>@if (! empty($site['hr_contact_phone'])) &middot; <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['hr_contact_phone']) }}">{{ $site['hr_contact_phone'] }}</a>@endif
+      </p>
+    @endif
+  </div>
+</footer>
+</body>
+</html>
