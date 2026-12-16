@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup Portal Karyawan - Home v6</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif);color:var(--foreground,#171717);background:var(--background,#fff);line-height:1.5}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .bar .lbl{color:var(--muted-foreground,#6b7280);font-size:14px;margin-right:2px}
+  .bar .sp{width:12px}
+  .tog{font:inherit;font-size:14px;padding:6px 14px;border-radius:var(--radius,8px);border:1px solid var(--border,#e5e5e5);background:var(--background,#fff);color:var(--foreground,#171717);cursor:pointer}
+  .tog:hover{background:var(--accent,#f5f5f5);color:var(--accent-foreground,#171717)}
+  .tog[aria-pressed="true"]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}
+  .tog:focus-visible{outline:2px solid var(--ring,#2563eb);outline-offset:2px}
+  .stage{padding:16px;border-radius:var(--radius,8px);background:var(--muted,#f1f1f1)}
+
+  /* ===== mockup, palet C (Teal + Koral) ===== */
+  .m{--ink:#0b2a3a;--muted:#4f6573;--bg:#f5f4f0;--card:#fff;--line:#e0ddd3;--brand:#0e4463;--on-brand:#fff;--accent:#bf802b;--soft:#e4edf2;--pin:#fbf2e2;
+    container-type:inline-size;background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:16px;margin:0 auto;transition:max-width .3s ease}
+  .m.is-mobile{max-width:390px}
+  .m svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .m a{color:inherit;text-decoration:none}
+  .m :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .num{font-variant-numeric:tabular-nums}
+
+  .hd{display:flex;align-items:center;gap:24px;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo img{height:38px;width:auto;display:block}
+  .logo span{padding-left:14px;border-left:1px solid var(--line);color:var(--muted);font-weight:600;font-size:16px;line-height:1.2}
+  .nav{display:flex;gap:4px}
+  .nav a{padding:9px 16px;border-radius:10px;color:var(--muted);font-weight:500;transition:background .15s ease,color .15s ease}
+  .nav a:hover{background:var(--soft);color:var(--ink)}
+  .nav a[aria-current]{background:var(--soft);color:var(--brand);font-weight:700}
+  .burger{display:none;margin-left:auto;font-size:26px;padding:8px;border-radius:10px}
+
+  .pg{padding:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+  .pg>*,.cols>*{min-width:0}
+
+  /* judul bagian + penjelasan yang bisa dilipat */
+  .sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 14px}
+  .hrow{display:flex;align-items:center;gap:8px}
+  .hrow h2{margin:0;font-size:21px;line-height:1.25}
+  .info{all:unset;box-sizing:border-box;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);cursor:pointer;font-size:18px;transition:background .15s ease,border-color .15s ease}
+  .info:hover{background:var(--soft);border-color:var(--brand)}
+  .info:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .info svg{transition:transform .25s ease}
+  .sec:not(.closed) .info svg{transform:rotate(180deg)}
+  .hint{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s ease,visibility 0s}
+  .sec.closed .hint{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s ease,visibility 0s linear .25s}
+  .hint-in{overflow:hidden}
+  .hint p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:80ch}
+  .more{color:var(--brand);font-weight:600;font-size:15px;white-space:nowrap;padding:6px 0}
+  .more span,.go{display:inline-block;transition:transform .15s ease}
+  .more:hover{text-decoration:underline;text-underline-offset:3px}
+  .more:hover span{transform:translateX(3px)}
+
+  /* aplikasi */
+  .apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .app{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;min-height:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    transition:border-color .15s ease,background .15s ease;animation:rise .35s ease both;animation-delay:calc(var(--i)*45ms)}
+  .app .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:var(--on-brand);font-size:24px;font-weight:700;border:1px solid transparent}
+  .app .ic.ini{font-size:15px;letter-spacing:.5px}
+  .app .nm{font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .app .ds{color:var(--muted);font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .app .ext{position:absolute;top:14px;right:14px;font-size:17px;color:var(--muted);transition:color .15s ease,transform .15s ease}
+  .app:hover{border-color:var(--brand);background:#fcfefe}
+  .app:hover .ext{color:var(--accent);transform:translate(2px,-2px)}
+  .app:active{background:var(--soft)}
+  .m.real .app .ic{background:#fff;border-color:var(--line);color:var(--c)}
+  .m.real .app .ic.ini{background:var(--brand);color:#fff;border-color:transparent}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* carousel unggulan: manual, tanpa autoplay */
+  .car{position:relative}
+  .car-t{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:14px}
+  .car-t::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:150px;padding:20px 72px 20px 24px;border-radius:14px;background:var(--brand);color:var(--on-brand)}
+  .slide{border-left:6px solid var(--accent)}
+  .slide.s2{background:#0a3249}.slide.s3{background:#165a80}
+  .slide .tagl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+  .slide .tagl svg{color:#f0b95a}
+  .slide h3{margin:0;font-size:22px;line-height:1.3}
+  .slide p{margin:0;font-size:15px;opacity:.92;max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .slide .cta{align-self:flex-start;margin-top:6px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--brand);font-weight:700;font-size:15px;transition:transform .15s ease}
+  .slide .cta:hover{transform:translateX(3px)}
+  .car-nav{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+  .car-nav button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer;border:1px solid rgba(255,255,255,.4);transition:background .15s ease}
+  .car-nav button:hover{background:rgba(255,255,255,.3)}
+  .car-nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .car-nav button[disabled]{opacity:.35;cursor:default}
+  .car-ft{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:14px}
+  .dots{display:flex;gap:6px}
+  .dots button{all:unset;box-sizing:border-box;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .15s ease,width .15s ease}
+  .dots button[aria-current="true"]::before{background:var(--brand);width:22px;border-radius:6px}
+  .dots button:focus-visible{outline:3px solid var(--accent)}
+
+  .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+  /* pengumuman */
+  .pin{display:block;background:var(--pin);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s ease}
+  .pin:hover{border-color:var(--brand);border-left-color:var(--accent)}
+  .pinlab{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+  .pinlab svg{color:var(--accent)}
+  .pin h3{margin:6px 0 4px;font-size:19px;line-height:1.3}
+  .ex{margin:0 0 8px;color:var(--muted);font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--muted);font-size:14px}
+  .meta .pt{font-weight:600;color:var(--brand)}
+  .meta i{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6}
+  .list{padding:4px 8px}
+  .li{display:flex;gap:14px;align-items:flex-start;padding:14px 8px;border-top:1px solid var(--line);border-radius:8px;transition:background .15s ease}
+  .li:first-child{border-top:0}
+  .li:hover{background:var(--bg)}
+  .li .dt{min-width:52px;padding:6px 0;border-radius:10px;background:var(--soft);color:var(--brand);font-weight:800;line-height:1.1;text-align:center;font-size:18px}
+  .li .dt small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em}
+  .li h3{margin:0 0 2px;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .li .ex{margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .li .go{margin-left:auto;align-self:center;color:var(--muted);font-size:20px}
+  .li:hover .go{transform:translateX(4px);color:var(--brand)}
+
+  /* hr policy */
+  .pol{padding:16px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:0 12px;min-height:48px;transition:border-color .15s ease,background .15s ease}
+  .search:focus-within{border-color:var(--brand);background:#fff}
+  .search svg{font-size:20px;color:var(--muted)}
+  .search input{flex:1;min-width:0;font:inherit;border:0;background:transparent;color:var(--ink);padding:12px 0;outline:0}
+  .quick{margin:10px 0 6px;color:var(--muted);font-size:14px}
+  .quick button{font:inherit;color:var(--brand);font-weight:600;background:none;border:0;padding:6px 6px;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .cat{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 6px;border-top:1px solid var(--line);border-radius:8px;transition:background .15s ease}
+  .cat[hidden]{display:none}
+  .cat:hover{background:var(--bg)}
+  .cat .ci{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--soft);color:var(--brand);font-size:20px}
+  .cat b{font-weight:700;display:block;line-height:1.25}
+  .cat small{display:block;color:var(--muted);font-size:14px}
+  .cat .go{margin-left:auto;color:var(--muted)}
+  .cat:hover .go{transform:translateX(4px);color:var(--brand)}
+  .empty{display:none;padding:14px 6px;color:var(--muted)}
+  .empty.on{display:block;animation:rise .25s ease both}
+  .empty b{color:var(--ink)}
+
+  @container (max-width:900px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{gap:24px}}
+  @container (max-width:640px){
+    .hd{padding:10px 16px;gap:12px}.nav{display:none}.burger{display:block}
+    .logo img{height:30px}.logo span{display:none}
+    .pg{padding:18px 16px 28px;gap:26px}
+    .apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .app{min-height:140px;padding:14px}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .slide{min-height:0;padding:18px 18px 16px;gap:8px}
+    .slide h3{font-size:19px}
+    .car-nav{display:none}
+    .li{gap:12px;padding:12px 6px}
+    .li .dt{min-width:46px;font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.m *,.m *::before,.m *::after{animation:none!important;transition:none!important}}
+
+  .notes{margin-top:16px;border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);overflow:hidden}
+  .notes table{width:100%;border-collapse:collapse;font-size:14px}
+  .notes th,.notes td{text-align:left;padding:8px 12px;border-top:1px solid var(--border,#e5e5e5);vertical-align:top}
+  .notes thead th{border-top:0;background:var(--muted,#f1f1f1);color:var(--muted-foreground,#6b7280);font-weight:600}
+  .notes td:first-child{font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-erp" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.8 4.5 5"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v10M16 7v4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 7 3 3v2H6v-2l3-3-1-7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 12 22 3l-5 18-4-7z"/><path d="m13 14 9-11"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="bar" role="group" aria-label="Pilihan tampilan">
+  <span class="lbl">Ikon aplikasi:</span>
+  <button class="tog" id="bUni" aria-pressed="true">Seragam (satu warna)</button>
+  <button class="tog" id="bReal" aria-pressed="false">Logo asli upload (simulasi)</button>
+  <span class="sp"></span>
+  <span class="lbl">Ukuran:</span>
+  <button class="tog" id="bDesk" aria-pressed="true">Desktop</button>
+  <button class="tog" id="bMob" aria-pressed="false">Mobile</button>
+</div>
+
+<div class="stage">
+<div class="m" id="m">
+
+  <header class="hd">
+    <a class="logo" href="#" aria-label="Beranda, Portal Karyawan Gandasari Shipyard Bintan"><img src="gandasari-logo.png" alt="Gandasari Shipyard Bintan"><span>Portal<br>Karyawan</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#" aria-current="page">Home</a><a href="#">Pengumuman</a><a href="#">HR Policy</a>
+    </nav>
+    <a class="burger" href="#" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></a>
+  </header>
+
+  <main class="pg">
+
+    <section class="car" aria-roledescription="carousel" aria-label="Informasi terbaru">
+      <div class="car-t" id="carT" tabindex="0">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 dari 3">
+          <span class="tagl"><svg><use href="#i-pin"/></svg>Disematkan &middot; HR &middot; 16 Des</span>
+          <h3>Cuti bersama Nataru: jadwal dan ketentuan</h3>
+          <p>Tanggal cuti bersama akhir tahun dan cara pengajuan untuk tiap unit kerja.</p>
+          <a class="cta" href="#">Baca selengkapnya &rarr;</a>
+        </article>
+        <article class="slide s2" role="group" aria-roledescription="slide" aria-label="2 dari 3">
+          <span class="tagl"><svg><use href="#i-pin"/></svg>Penting &middot; HR &middot; 14 Des</span>
+          <h3>Update klaim BPJS: dokumen yang perlu disiapkan mulai Januari</h3>
+          <p>Daftar berkas yang harus disiapkan sebelum mengajukan klaim.</p>
+          <a class="cta" href="#">Baca selengkapnya &rarr;</a>
+        </article>
+        <article class="slide s3" role="group" aria-roledescription="slide" aria-label="3 dari 3">
+          <span class="tagl"><svg><use href="#i-pin"/></svg>Penting &middot; GA &middot; 10 Des</span>
+          <h3>Medical check up tahunan</h3>
+          <p>Jadwal dan lokasi pemeriksaan kesehatan untuk karyawan.</p>
+          <a class="cta" href="#">Baca selengkapnya &rarr;</a>
+        </article>
+      </div>
+      <div class="car-nav">
+        <button type="button" id="cPrev" aria-label="Sebelumnya"><svg style="transform:rotate(90deg)"><use href="#i-down"/></svg></button>
+        <button type="button" id="cNext" aria-label="Berikutnya"><svg style="transform:rotate(-90deg)"><use href="#i-down"/></svg></button>
+      </div>
+      <div class="car-ft"><span id="cLab" aria-live="polite">1 dari 3</span><div class="dots" id="dots"></div></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-apps">
+      <div class="sec-h"><div>
+        <div class="hrow"><h2 id="h-apps">Aplikasi</h2><button class="info" aria-expanded="true" aria-controls="t-apps" aria-label="Tampilkan atau sembunyikan penjelasan Aplikasi"><svg><use href="#i-down"/></svg></button></div>
+        <div class="hint" id="t-apps"><div class="hint-in"><p>Pintasan ke aplikasi kantor. Klik satu aplikasi, dan akan terbuka di tab baru.</p></div></div>
+      </div></div>
+      <div class="apps">
+        <a class="app" href="#" style="--i:0"><svg class="ext"><use href="#i-ext"/></svg><span class="ic" style="--c:#d9480f"><svg><use href="#i-erp"/></svg></span><span class="nm">ERP</span><span class="ds">Keuangan dan operasional perusahaan</span></a>
+        <a class="app" href="#" style="--i:1"><svg class="ext"><use href="#i-ext"/></svg><span class="ic" style="--c:#c92a2a"><svg><use href="#i-mail"/></svg></span><span class="nm">Email</span><span class="ds">Surat dan kalender kantor</span></a>
+        <a class="app" href="#" style="--i:2"><svg class="ext"><use href="#i-ext"/></svg><span class="ic" style="--c:#2b8a3e"><svg><use href="#i-users"/></svg></span><span class="nm">HRIS</span><span class="ds">Data karyawan, cuti, dan slip gaji</span></a>
+        <a class="app" href="#" style="--i:3"><svg class="ext"><use href="#i-ext"/></svg><span class="ic" style="--c:#7048e8"><svg><use href="#i-board"/></svg></span><span class="nm">Plane</span><span class="ds">Daftar tugas dan proyek tim</span></a>
+        <a class="app" href="#" style="--i:4"><svg class="ext"><use href="#i-ext"/></svg><span class="ic" style="--c:#1971c2"><svg><use href="#i-help"/></svg></span><span class="nm">IT Support</span><span class="ds">Lapor kendala komputer dan jaringan</span></a>
+        <a class="app" href="#" style="--i:5"><svg class="ext"><use href="#i-ext"/></svg><span class="ic ini">AB</span><span class="nm">Absensi Lapangan Kapal</span><span class="ds">Catat kehadiran di lapangan dan kapal</span></a>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="sec" aria-labelledby="h-ann">
+        <div class="sec-h"><div>
+          <div class="hrow"><h2 id="h-ann">Pengumuman</h2><button class="info" aria-expanded="true" aria-controls="t-ann" aria-label="Tampilkan atau sembunyikan penjelasan Pengumuman"><svg><use href="#i-down"/></svg></button></div>
+          <div class="hint" id="t-ann"><div class="hint-in"><p>Kabar resmi dari perusahaan. Yang bertanda Disematkan paling penting, baca dulu.</p></div></div>
+        </div><a class="more" href="#">Lihat semua <span>&rarr;</span></a></div>
+
+        <div class="card list">
+          <a class="li" href="#"><div class="dt num">16<small>DES</small></div><div><h3>Cuti bersama Nataru: jadwal dan ketentuan</h3><p class="ex">Tanggal cuti bersama akhir tahun dan cara pengajuan untuk tiap unit kerja.</p><div class="meta"><span>HR</span><i></i><span class="pt">Semua PT</span></div></div><svg class="go"><use href="#i-chev"/></svg></a>
+          <a class="li" href="#"><div class="dt num">14<small>DES</small></div><div><h3>Update klaim BPJS: dokumen yang perlu disiapkan mulai Januari</h3><p class="ex">Daftar berkas yang harus disiapkan sebelum mengajukan klaim.</p><div class="meta"><span>HR</span><i></i><span class="pt">PT Contoh A</span></div></div><svg class="go"><use href="#i-chev"/></svg></a>
+          <a class="li" href="#"><div class="dt num">10<small>DES</small></div><div><h3>Medical check up tahunan</h3><p class="ex">Jadwal dan lokasi pemeriksaan kesehatan untuk karyawan.</p><div class="meta"><span>GA</span><i></i><span class="pt">Semua PT</span></div></div><svg class="go"><use href="#i-chev"/></svg></a>
+          <a class="li" href="#"><div class="dt num">05<small>DES</small></div><div><h3>Perubahan jam operasional kantor selama periode libur akhir tahun</h3><p class="ex">Jam kantor dan layanan yang berubah selama libur akhir tahun.</p><div class="meta"><span>GA</span><i></i><span class="pt">PT Contoh B</span></div></div><svg class="go"><use href="#i-chev"/></svg></a>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-pol">
+        <div class="sec-h"><div>
+          <div class="hrow"><h2 id="h-pol">HR Policy</h2><button class="info" aria-expanded="true" aria-controls="t-pol" aria-label="Tampilkan atau sembunyikan penjelasan HR Policy"><svg><use href="#i-down"/></svg></button></div>
+          <div class="hint" id="t-pol"><div class="hint-in"><p>Aturan kepegawaian seperti cuti dan benefit. Cari kata kunci atau pilih kategori.</p></div></div>
+        </div></div>
+        <div class="card pol">
+          <label class="search" for="q"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cari kebijakan, contoh: cuti" autocomplete="off"></label>
+          <div class="quick">Coba: <button type="button" data-q="cuti">cuti</button><button type="button" data-q="bpjs">BPJS</button><button type="button" data-q="dinas">perjalanan dinas</button></div>
+          <div id="cats">
+            <a class="cat" href="#" data-k="cuti izin sakit melahirkan"><span class="ci"><svg><use href="#i-sun"/></svg></span><span><b>Cuti &amp; Izin</b><small>8 dokumen</small></span><svg class="go"><use href="#i-chev"/></svg></a>
+            <a class="cat" href="#" data-k="kehadiran absen lembur jam kerja"><span class="ci"><svg><use href="#i-clock"/></svg></span><span><b>Kehadiran</b><small>4 dokumen</small></span><svg class="go"><use href="#i-chev"/></svg></a>
+            <a class="cat" href="#" data-k="benefit bpjs asuransi tunjangan"><span class="ci"><svg><use href="#i-heart"/></svg></span><span><b>Benefit</b><small>6 dokumen</small></span><svg class="go"><use href="#i-chev"/></svg></a>
+            <a class="cat" href="#" data-k="perjalanan dinas tiket akomodasi"><span class="ci"><svg><use href="#i-plane"/></svg></span><span><b>Perjalanan Dinas</b><small>3 dokumen</small></span><svg class="go"><use href="#i-chev"/></svg></a>
+            <a class="cat" href="#" data-k="kode etik pelanggaran disiplin"><span class="ci"><svg><use href="#i-shield"/></svg></span><span><b>Kode Etik</b><small>2 dokumen</small></span><svg class="go"><use href="#i-chev"/></svg></a>
+          </div>
+          <div class="empty" id="empty"><b>Tidak ada hasil untuk &ldquo;<span id="eq"></span>&rdquo;.</b> Coba kata lain, atau pilih salah satu kategori.</div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<div class="notes">
+  <table>
+    <thead><tr><th>Yang berubah dari v8</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Palet dari logo Gandasari</td><td>Navy #0E4463 sebagai warna utama dan emas #BF802B sebagai aksen. Kartu putih tetap sama. Kartu carousel pengumuman tetap blok warna penuh, sekarang navy dengan garis emas di kiri.</td></tr>
+      <tr><td>Logo asli di header</td><td>Hanya logo Gandasari. Bagian "Supported by BNI" tidak dipakai di header, dan warna BNI (oranye dan biru-hijau) sengaja tidak masuk palet.</td></tr>
+      <tr><td>Emas tidak dipakai untuk teks kecil</td><td>Emas di atas putih kurang kontras untuk teks. Emas hanya untuk garis, ikon, dan efek sentuh.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+(function(){
+  var m=document.getElementById('m');
+  function pair(a,b,fa,fb){a.onclick=function(){fa();a.setAttribute('aria-pressed',true);b.setAttribute('aria-pressed',false)};b.onclick=function(){fb();b.setAttribute('aria-pressed',true);a.setAttribute('aria-pressed',false)};}
+  pair(document.getElementById('bUni'),document.getElementById('bReal'),function(){m.classList.remove('real')},function(){m.classList.add('real')});
+  pair(document.getElementById('bDesk'),document.getElementById('bMob'),function(){m.classList.remove('is-mobile')},function(){m.classList.add('is-mobile')});
+
+  document.querySelectorAll('.info').forEach(function(b){
+    b.addEventListener('click',function(){
+      var sec=b.closest('.sec'),closed=sec.classList.toggle('closed');
+      b.setAttribute('aria-expanded',!closed);
+    });
+  });
+
+  var T=document.getElementById('carT'),sl=[].slice.call(T.children),dots=document.getElementById('dots'),lab=document.getElementById('cLab'),prev=document.getElementById('cPrev'),next=document.getElementById('cNext'),cur=0;
+  sl.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ke slide '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+  function go(i){cur=Math.max(0,Math.min(sl.length-1,i));T.scrollTo({left:sl[cur].offsetLeft-T.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  function sync(){
+    var i=Math.round(T.scrollLeft/(sl[0].offsetWidth+12));cur=Math.max(0,Math.min(sl.length-1,i));
+    [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===cur)});
+    lab.textContent=(cur+1)+' dari '+sl.length;prev.disabled=cur===0;next.disabled=cur===sl.length-1;
+  }
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  T.addEventListener('scroll',function(){clearTimeout(T._t);T._t=setTimeout(sync,60)});
+  T.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  sync();
+
+  var q=document.getElementById('q'),cats=[].slice.call(document.querySelectorAll('.cat')),empty=document.getElementById('empty'),eq=document.getElementById('eq');
+  function filter(){
+    var v=q.value.trim().toLowerCase(),n=0;
+    cats.forEach(function(c){var ok=!v||c.dataset.k.indexOf(v)>-1||c.textContent.toLowerCase().indexOf(v)>-1;c.hidden=!ok;if(ok)n++;});
+    eq.textContent=q.value.trim();empty.classList.toggle('on',n===0);
+  }
+  q.addEventListener('input',filter);
+  document.querySelectorAll('.quick button').forEach(function(b){b.onclick=function(){q.value=b.dataset.q;filter();q.focus();};});
+  document.querySelectorAll('.m a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+})();
+</script>
+</body>
+</html>
