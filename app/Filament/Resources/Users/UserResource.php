@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Users;
 use App\Filament\Resources\Users\Pages\ManageUsers;
 use App\Models\User;
 use BackedEnum;
+use Closure;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -16,6 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Spatie\Permission\Models\Role;
 
 class UserResource extends Resource
 {
@@ -39,8 +41,19 @@ class UserResource extends Resource
                 ->minLength(12)
                 ->dehydrated(fn (?string $state) => filled($state))
                 ->helperText('Minimal 12 karakter. Kosongkan saat mengedit jika tidak diganti.'),
-            Select::make('roles')->label('Peran')->relationship('roles', 'name')->multiple()->preload(),
-            Toggle::make('is_active')->label('Aktif (bisa login)')->default(true),
+            Select::make('roles')->label('Peran')->relationship('roles', 'name')->multiple()->preload()
+                ->rules([fn (?User $record) => function (string $attribute, mixed $value, Closure $fail) use ($record) {
+                    $superadmin = Role::findByName('superadmin')->getKey();
+                    if ($record?->isLastActiveSuperadmin() && ! in_array($superadmin, (array) $value)) {
+                        $fail(User::LAST_SUPERADMIN_MESSAGE);
+                    }
+                }]),
+            Toggle::make('is_active')->label('Aktif (bisa login)')->default(true)
+                ->rules([fn (?User $record) => function (string $attribute, mixed $value, Closure $fail) use ($record) {
+                    if (! $value && $record?->isLastActiveSuperadmin()) {
+                        $fail(User::LAST_SUPERADMIN_MESSAGE);
+                    }
+                }]),
         ]);
     }
 
@@ -57,7 +70,7 @@ class UserResource extends Resource
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make()->hidden(fn (User $record) => $record->is(auth()->user())),
+                DeleteAction::make()->hidden(fn (User $record) => $record->is(auth()->user()) || $record->isLastActiveSuperadmin()),
             ]);
     }
 

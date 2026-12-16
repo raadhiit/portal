@@ -9,6 +9,16 @@ class SiteSetting extends Model
 {
     protected $fillable = ['site_name', 'logo_path', 'hr_contact_email', 'hr_contact_phone'];
 
+    protected static function booted(): void
+    {
+        // Remove the old logo file when it is replaced or cleared.
+        static::updated(function (self $s) {
+            if ($s->wasChanged('logo_path') && $s->getOriginal('logo_path')) {
+                Storage::disk('uploads')->delete($s->getOriginal('logo_path'));
+            }
+        });
+    }
+
     /** The single settings row (created with defaults if missing). */
     public static function current(): self
     {

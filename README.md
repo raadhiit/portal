@@ -30,6 +30,13 @@ php artisan serve
 ## Perintah artisan
 
 - `portal:create-superadmin {email} {--name=}`: membuat superadmin. Sandi selalu ditanya (min. 12 karakter), tidak ada sandi bawaan.
+- `portal:reset-2fa {email} {--force}`: menghapus rahasia 2FA dan kode pemulihan pengguna (HP hilang, kode pemulihan habis). Pengguna diminta set-up 2FA lagi saat login berikutnya. Minta konfirmasi kecuali `--force`; tercatat di audit log. Verifikasi identitas orangnya sebelum menjalankan ini.
+
+## Aturan yang dijaga aplikasi
+
+- Superadmin aktif terakhir tidak bisa dinonaktifkan, dihapus, atau dicabut perannya (form CMS menolak, model melempar `ValidationException`). Buat superadmin kedua dulu.
+- Mengganti atau menghapus ikon aplikasi dan logo situs ikut menghapus file lamanya di `public/uploads`.
+- Cache memakai `serializable_classes=false`: simpan hanya array/skalar (bukan objek seperti Carbon). Cache Home menyimpan tanggal sebagai string ISO 8601 dan mengubahnya kembali ke Carbon saat dibaca.
 
 ## Izin
 

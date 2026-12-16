@@ -18,6 +18,17 @@ class PortalApp extends Model
         return ['is_active' => 'boolean'];
     }
 
+    protected static function booted(): void
+    {
+        // Remove the old icon file when it is replaced or the app is deleted.
+        static::updated(function (self $a) {
+            if ($a->wasChanged('icon_path') && $a->getOriginal('icon_path')) {
+                Storage::disk('uploads')->delete($a->getOriginal('icon_path'));
+            }
+        });
+        static::deleted(fn (self $a) => $a->icon_path && Storage::disk('uploads')->delete($a->icon_path));
+    }
+
     public function scopeActive(Builder $q): void
     {
         $q->where('is_active', true);

@@ -6,6 +6,7 @@ use App\Models\Announcement;
 use App\Models\DocumentCategory;
 use App\Models\PortalApp;
 use App\Models\SiteSetting;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
@@ -15,7 +16,16 @@ class HomeController extends Controller
 
     public function __invoke()
     {
-        return view('home', Cache::remember(self::CACHE_KEY, now()->addMinutes(config('portal.home_cache_minutes')), fn () => $this->data()));
+        // The cache store has serializable_classes=false: only arrays and scalars may be cached
+        // (objects come back as __PHP_Incomplete_Class). Dates are cached as ISO 8601 strings and
+        // turned back into Carbon here, so cached and uncached requests give views the same shape.
+        $data = Cache::remember(self::CACHE_KEY, now()->addMinutes(config('portal.home_cache_minutes')), fn () => $this->data());
+
+        foreach (['featured', 'latest'] as $key) {
+            $data[$key] = array_map(fn (array $c) => ['date' => Carbon::parse($c['date'])] + $c, $data[$key]);
+        }
+
+        return view('home', $data);
     }
 
     private function data(): array
@@ -25,7 +35,7 @@ class HomeController extends Controller
         return [
             'site' => SiteSetting::view(),
             'featured' => $live()->where('is_featured', true)->orderByDesc('published_at')->orderByDesc('id')
-                ->limit(3)->get()->map->card()->all(),
+                ->limit(3)->get()->map(self::cacheable(...))->all(),
             'apps' => PortalApp::active()->orderBy('sort_order')->orderBy('id')->get()
                 ->map(fn (PortalApp $a) => [
                     'id' => $a->id,
@@ -36,9 +46,17 @@ class HomeController extends Controller
                     'initials' => $a->initials(),
                 ])->all(),
             'latest' => $live()->orderByDesc('published_at')->orderByDesc('id')
-                ->limit(5)->get()->map->card()->all(),
+                ->limit(5)->get()->map(self::cacheable(...))->all(),
             'categories' => self::categories(),
         ];
+    }
+
+    private static function cacheable(Announcement $a): array
+    {
+        $card = $a->card();
+        $card['date'] = $card['date']->toIso8601String();
+
+        return $card;
     }
 
     /** Categories with the count of documents visible on the public site. */
