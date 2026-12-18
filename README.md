@@ -44,6 +44,10 @@ Permission berformat `<resource>.<aksi>` (`view|create|update|delete`; `audit_lo
 `superadmin` lolos semua lewat `Gate::before`. Resource Pengguna dan Peran hanya untuk superadmin walau permission-nya diberikan ke role lain (mencegah eskalasi hak).
 Role baru dibuat di CMS (menu Peran & izin).
 
+## Bahasa
+
+Locale `id` (`APP_LOCALE=id`). Terjemahan validasi, auth, passwords, pagination ada di `lang/id/`; nama field di `lang/id/validation.php` bagian `attributes` (tambahkan di sana jika ada field baru). `lang/vendor/` menimpa dua kekurangan terjemahan Filament (teks "(wajib diisi)" dan salah ketik "authenticatorp").
+
 ## Test
 
 ```bash

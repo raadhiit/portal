@@ -50,7 +50,8 @@ class AuditLogResource extends Resource
             ->columns([
                 TextColumn::make('created_at')->label('Waktu')->dateTime('d M Y H:i:s')->sortable(),
                 TextColumn::make('user.name')->label('Pengguna')->placeholder('-'),
-                TextColumn::make('action')->label('Aksi')->badge(),
+                TextColumn::make('action')->label('Aksi')->badge()
+                    ->formatStateUsing(fn ($state) => ['created' => 'Dibuat', 'updated' => 'Diubah', 'deleted' => 'Dihapus'][$state] ?? $state),
                 TextColumn::make('auditable_type')->label('Data')->formatStateUsing(fn ($state) => class_basename($state)),
                 TextColumn::make('auditable_id')->label('ID'),
                 TextColumn::make('changes')->label('Perubahan')
