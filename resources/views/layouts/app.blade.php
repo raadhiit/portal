@@ -1,5 +1,6 @@
 @php
     $siteName = $site['name'] ?? 'Portal Karyawan';
+    $headerName = trim(preg_replace('/\s+Gandasari$/iu', '', $siteName)) ?: $siteName;
     $v = fn (string $f) => asset($f).'?v='.@filemtime(public_path($f));
     $logo = $site['logo_url'] ?? $v('images/gandasari-logo.png');
 @endphp
@@ -21,7 +22,7 @@
 
 <header class="hd">
   <div class="hd-in">
-    <a class="logo" href="{{ route('home') }}" aria-label="Beranda, {{ $siteName }}"><img src="{{ $logo }}" alt="" @if (empty($site['logo_url'])) width="444" height="76" @endif><span>{{ $siteName }}</span></a>
+    <a class="logo" href="{{ route('home') }}" aria-label="Beranda, {{ $siteName }}"><img src="{{ $logo }}" alt="" @if (empty($site['logo_url'])) width="275" height="33" @endif><span>{{ $headerName }}</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="nav" id="nav" aria-label="Menu utama">
       <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
