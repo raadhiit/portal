@@ -7,5 +7,4 @@
     <span class="ic" aria-hidden="true">{{ $app['initials'] }}</span>
   @endif
   <span class="nm">{{ $app['name'] }}<span class="sr"> (buka di tab baru)</span></span>
-  @if (! empty($app['description']))<span class="ds">{{ $app['description'] }}</span>@endif
 </a>
