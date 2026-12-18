@@ -15,7 +15,7 @@ Pembaca **tidak login**. Admin (IT dan HR) login ke CMS. Satu portal untuk semua
 - **Pengumuman:** arsip berurut tanggal (filter PT), halaman detail dengan lampiran PDF/gambar. Tiap pengumuman punya URL tetap supaya bisa dibagikan ke WhatsApp/email.
 - **HR Policy:** per kategori, hanya versi yang berlaku, tombol buka PDF, pencarian berdasarkan judul/kategori.
 - Pengumuman lewat tanggal expired hilang dari Home, tetap ada di arsip.
-- Setiap bagian punya penjelasan satu kalimat yang bisa dilipat (default terbuka, pilihan pengguna diingat per perangkat).
+- Setiap bagian punya penjelasan singkat (maks. 8 kata) yang bisa dibuka lewat ikon di samping judul. **Default tertutup**, pilihan pengguna diingat per perangkat. Prinsip tampilan: sesedikit mungkin teks (masukan GM dan EVP: "kalau terlalu ramai, orang bisa lost in translation"); detail pengumuman hanya di halaman detail.
 - State yang wajib: belum ada pengumuman, tidak ada carousel, judul panjang (potong 2 baris), pencarian tanpa hasil, ikon aplikasi kosong (inisial), PDF gagal dibuka (pesan + kontak HR).
 - Desain acuan: `docs/mockup/home-v9.html`. Warna dari logo (navy #0E4463, emas #BF802B). Emas tidak dipakai untuk teks kecil (kontras).
 

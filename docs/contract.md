@@ -12,7 +12,7 @@ Sumber kebutuhan: `docs/requirements.md`. Desain acuan: `docs/mockup/home-v9.htm
 ## 2. Kepemilikan file
 | Pemilik | Path |
 |---|---|
-| **BE** | `app/`, `database/`, `routes/`, `config/`, `tests/`, `bootstrap/`, `composer.*`, `.env.example`, Filament (admin) |
+| **BE** | `app/`, `database/`, `routes/`, `config/`, `lang/`, `tests/`, `bootstrap/`, `composer.*`, `.env.example`, Filament (admin) |
 | **FE** | `resources/views/**` (kecuali view Filament), `public/css/`, `public/js/`, `public/images/` |
 | **Koordinator** | `docs/`, `AGENTS.md`, `CLAUDE.md` |
 
@@ -109,8 +109,8 @@ Pencarian `q`: LIKE pada judul dokumen dan nama kategori, input di-escape.
   - Tidak autoplay jika `prefers-reduced-motion: reduce`.
   - Tetap bisa digeser manual, mendukung keyboard dan `aria-*` (`aria-live="off"` saat autoplay jalan, `polite` saat dijeda).
   - Satu slide saja: tanpa autoplay dan tanpa kontrol.
-- Penjelasan bagian bisa dilipat, default terbuka, pilihan disimpan di `localStorage` per bagian.
-- Hormati `prefers-reduced-motion`. Ukuran teks isi minimal 16 px, area sentuh minimal 44 px.
+- Penjelasan bagian (maks. 8 kata) bisa dibuka lewat ikon di samping judul, **default tertutup**, pilihan disimpan di `localStorage` per bagian. Teks di Home seminimal mungkin: kartu aplikasi hanya ikon dan nama (kolom deskripsi tetap ada di data, tidak ditampilkan), item pengumuman hanya tanggal, judul, dan label PT (tanpa ringkasan dan unit pengirim).
+- Hormati `prefers-reduced-motion`. Font Instrument Sans (self-hosted, tanpa CDN). Ukuran teks isi minimal 14 px, metadata minimal 13 px, area sentuh minimal 44 px.
 
 ## 9. Keputusan yang belum diambil
 - Remote Git dan cara deploy (lihat `docs/deploy.md`).
