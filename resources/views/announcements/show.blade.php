@@ -26,7 +26,6 @@
           <li><a href="{{ $f['url'] }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-file"/></svg><span class="nmf">{{ $f['name'] }}<span class="sr"> (buka di tab baru)</span></span><small class="num">{{ \Illuminate\Support\Number::fileSize($f['size'], 1) }}</small></a></li>
         @endforeach
       </ul>
-      @include('partials.file-help')
     @endif
   </article>
 </div>

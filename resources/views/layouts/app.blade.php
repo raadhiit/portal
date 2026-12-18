@@ -4,7 +4,8 @@
     $logo = $site['logo_url'] ?? $v('images/gandasari-logo.png');
 @endphp
 <!doctype html>
-<html lang="id">
+{{-- data-hint = default penjelasan bagian: "closed" (tertutup) atau "open" (terbuka). Satu-satunya tempat untuk membalik default. --}}
+<html lang="id" data-hint="closed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,15 +34,16 @@
 @yield('content')
 </main>
 
+@if (! empty($site['hr_contact_email']) || ! empty($site['hr_contact_phone']))
 <footer class="ft">
   <div class="ft-in">
-    <p>&copy; {{ date('Y') }} {{ $siteName }}</p>
-    @if (! empty($site['hr_contact_email']))
-      <p>Butuh bantuan? Hubungi HR:
-        <a href="mailto:{{ $site['hr_contact_email'] }}">{{ $site['hr_contact_email'] }}</a>@if (! empty($site['hr_contact_phone'])) &middot; <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['hr_contact_phone']) }}">{{ $site['hr_contact_phone'] }}</a>@endif
-      </p>
-    @endif
+    <p>Hubungi HR:
+      @if (! empty($site['hr_contact_email']))<a href="mailto:{{ $site['hr_contact_email'] }}">{{ $site['hr_contact_email'] }}</a>@endif
+      @if (! empty($site['hr_contact_email']) && ! empty($site['hr_contact_phone'])) &middot; @endif
+      @if (! empty($site['hr_contact_phone']))<a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['hr_contact_phone']) }}">{{ $site['hr_contact_phone'] }}</a>@endif
+    </p>
   </div>
 </footer>
+@endif
 </body>
 </html>

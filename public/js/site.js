@@ -11,21 +11,28 @@ document.addEventListener('DOMContentLoaded', function () {
     burger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
   });
 
-  /* penjelasan bagian yang bisa dilipat, pilihan diingat per perangkat */
-  function store(k, v) { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  /* penjelasan bagian yang bisa dilipat. Default dari <html data-hint="closed|open">, pilihan pengguna diingat per perangkat */
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var def = document.documentElement.dataset.hint === 'open' ? 'open' : 'closed';
   document.querySelectorAll('.sec[data-sec]').forEach(function (sec) {
     var btn = sec.querySelector('.info'), key = 'gdsr:hint:' + sec.dataset.sec;
     if (!btn) return;
-    if (load(key) === 'closed') {
-      sec.classList.add('closed', 'nt');
-      btn.setAttribute('aria-expanded', 'false');
+    function set(state) {
+      sec.classList.toggle('open', state === 'open');
+      sec.classList.toggle('closed', state === 'closed');
+      btn.setAttribute('aria-expanded', state === 'open');
+    }
+    var saved = load(key);
+    if (saved !== 'open' && saved !== 'closed') saved = def;
+    if (saved !== def) { // beda dari default CSS: pasang tanpa animasi
+      sec.classList.add('nt');
       requestAnimationFrame(function () { requestAnimationFrame(function () { sec.classList.remove('nt'); }); });
     }
+    set(saved);
     btn.addEventListener('click', function () {
-      var closed = sec.classList.toggle('closed');
-      btn.setAttribute('aria-expanded', !closed);
-      store(key, closed ? 'closed' : 'open');
+      var next = sec.classList.contains('open') ? 'closed' : 'open';
+      set(next); store(key, next);
     });
   });
 

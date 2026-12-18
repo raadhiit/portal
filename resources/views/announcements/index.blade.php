@@ -3,7 +3,7 @@
 @section('content')
 @php $pt = request('pt'); @endphp
 <section class="sec" data-sec="ann-all" aria-labelledby="h-ann-all">
-  @include('partials.section-head', ['id' => 'ann-all', 'tag' => 'h1', 'title' => 'Pengumuman', 'hint' => 'Arsip pengumuman resmi dari perusahaan, urut dari yang terbaru. Pilih PT untuk menyaring.'])
+  @include('partials.section-head', ['id' => 'ann-all', 'tag' => 'h1', 'title' => 'Pengumuman', 'hint' => 'Arsip kabar resmi, terbaru dulu.'])
 
   @if (count($entities))
     <ul class="chips" aria-label="Saring menurut PT">
@@ -20,7 +20,7 @@
     @empty
       @include('partials.empty', $pt
         ? ['title' => 'Belum ada pengumuman untuk PT ini.', 'link' => route('announcements.index'), 'linkLabel' => 'Lihat semua PT']
-        : ['title' => 'Belum ada pengumuman.', 'text' => 'Pengumuman dari perusahaan akan muncul di sini.'])
+        : ['title' => 'Belum ada pengumuman.'])
     @endforelse
   </div>
 
