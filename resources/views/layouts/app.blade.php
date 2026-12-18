@@ -11,6 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@yield('title', 'Beranda') &middot; {{ $siteName }}</title>
 @stack('meta')
+<link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ $v('css/site.css') }}">
 <script src="{{ $v('js/site.js') }}"></script>
 </head>
