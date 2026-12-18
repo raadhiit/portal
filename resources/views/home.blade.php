@@ -29,48 +29,43 @@
 </section>
 @endif
 
-<section class="sec" data-sec="apps" aria-labelledby="h-apps">
-  @include('partials.section-head', ['id' => 'apps', 'title' => 'Aplikasi', 'hint' => 'Klik untuk membuka di tab baru.'])
-  @if (count($apps))
-    <div class="apps">
-      @foreach ($apps as $app)
-        @include('partials.app-card', ['app' => $app, 'i' => $loop->index])
-      @endforeach
-    </div>
-  @else
-    <div class="card">@include('partials.empty', ['title' => 'Belum ada aplikasi.'])</div>
-  @endif
-</section>
-
-<div class="cols">
-  <section class="sec" data-sec="ann" aria-labelledby="h-ann">
-    @include('partials.section-head', ['id' => 'ann', 'title' => 'Pengumuman', 'hint' => 'Kabar resmi perusahaan.', 'more' => route('announcements.index')])
-    <div class="card @if (count($latest)) list @endif">
-      @forelse ($latest as $a)
-        @include('partials.announcement-card', ['a' => $a])
-      @empty
-        @include('partials.empty', ['title' => 'Belum ada pengumuman.'])
-      @endforelse
-    </div>
-  </section>
-
-  <section class="sec" data-sec="pol" aria-labelledby="h-pol">
-    @include('partials.section-head', ['id' => 'pol', 'title' => 'HR Policy', 'hint' => 'Cari aturan kepegawaian.'])
-    <div class="card pol">
-      <form action="{{ route('policies.index') }}" method="get" role="search" class="pol-f">
-        <label class="search" for="q"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Cari kebijakan</span><input id="q" name="q" type="search" placeholder="Cari aturan" autocomplete="off" maxlength="100"></label>
-        <button class="btn" type="submit">Cari</button>
-      </form>
-      <div class="cats" id="cats">
-        @foreach ($categories as $c)
-          <a class="cat" href="{{ route('policies.index', ['kategori' => $c['slug']]) }}"><span class="ci"><svg aria-hidden="true"><use href="#i-{{ $c['icon_key'] }}"/></svg></span><span class="cn">{{ $c['name'] }}</span><span class="cnt num">{{ $c['documents_count'] }}<span class="sr"> dokumen</span></span><svg class="go" aria-hidden="true"><use href="#i-chev"/></svg></a>
+<div class="home">
+  <section class="sec card" data-sec="apps" aria-labelledby="h-apps">
+    @include('partials.section-head', ['id' => 'apps', 'title' => 'Aplikasi', 'hint' => 'Klik untuk membuka di tab baru.'])
+    @if (count($apps))
+      <div class="apps">
+        @foreach ($apps as $app)
+          @include('partials.app-card', ['app' => $app, 'i' => $loop->index])
         @endforeach
       </div>
-      @if (! count($categories))
+    @else
+      @include('partials.empty', ['title' => 'Belum ada aplikasi.'])
+    @endif
+  </section>
+
+  <section class="sec card" data-sec="ann" aria-labelledby="h-ann">
+    @include('partials.section-head', ['id' => 'ann', 'title' => 'Pengumuman', 'hint' => 'Kabar resmi perusahaan.', 'more' => route('announcements.index')])
+    @forelse ($latest as $a)
+      @include('partials.announcement-card', ['a' => $a])
+    @empty
+      @include('partials.empty', ['title' => 'Belum ada pengumuman.'])
+    @endforelse
+  </section>
+
+  <section class="sec card" data-sec="pol" aria-labelledby="h-pol">
+    @include('partials.section-head', ['id' => 'pol', 'title' => 'HR Policy', 'hint' => 'Cari aturan kepegawaian.'])
+    <form action="{{ route('policies.index') }}" method="get" role="search" class="pol-f">
+      <label class="search" for="q"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Cari kebijakan</span><input id="q" name="q" type="search" placeholder="Cari aturan" autocomplete="off" maxlength="100"></label>
+      <button class="btn" type="submit">Cari</button>
+    </form>
+    <div class="cats" id="cats">
+      @forelse ($categories as $c)
+        <a class="cat" href="{{ route('policies.index', ['kategori' => $c['slug']]) }}"><span class="ci"><svg aria-hidden="true"><use href="#i-{{ $c['icon_key'] }}"/></svg></span><span class="cn">{{ $c['name'] }}</span><span class="cnt num">{{ $c['documents_count'] }}<span class="sr"> dokumen</span></span><svg class="go" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      @empty
         @include('partials.empty', ['title' => 'Belum ada kategori.'])
-      @endif
-      <div class="empty" id="empty" hidden aria-live="polite"><b>Tidak ada hasil untuk &ldquo;<span id="eq"></span>&rdquo;.</b></div>
+      @endforelse
     </div>
+    <div class="empty" id="empty" hidden aria-live="polite"><b>Tidak ada hasil untuk &ldquo;<span id="eq"></span>&rdquo;.</b></div>
   </section>
 </div>
 @endsection
