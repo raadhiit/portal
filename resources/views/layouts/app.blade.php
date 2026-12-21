@@ -28,6 +28,7 @@
       <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
       <a href="{{ route('announcements.index') }}" @if (request()->routeIs('announcements.*')) aria-current="page" @endif>Pengumuman</a>
       <a href="{{ route('policies.index') }}" @if (request()->routeIs('policies.*')) aria-current="page" @endif>HR Policy</a>
+      <a href="{{ route('directory.index') }}" @if (request()->routeIs('directory.*')) aria-current="page" @endif>Direktori</a>
     </nav>
   </div>
 </header>

@@ -22,7 +22,7 @@ $public = realpath($views.'/../../public');
 $cache = sys_get_temp_dir().'/gdsr-blade-cache'; @mkdir($cache, 0777, true);
 
 $current = ['view' => ''];
-$routes = ['home' => '/', 'announcements.index' => '/pengumuman', 'policies.index' => '/hr-policy', 'files.document' => '/berkas/dokumen'];
+$routes = ['home' => '/', 'announcements.index' => '/pengumuman', 'policies.index' => '/hr-policy', 'directory.index' => '/direktori', 'files.document' => '/berkas/dokumen'];
 if (! function_exists('route')) {
     function route($n, $p = []) { global $routes; $p = (array) $p; $id = null;
         if ($n === 'files.document') { return $routes[$n].'/'.reset($p); }
