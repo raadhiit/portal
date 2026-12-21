@@ -59,7 +59,7 @@ git pull
 
 ## Verifikasi setelah deploy (wajib)
 - `https://<subdomain>/.env` dan `/composer.json` harus **404/403**, bukan terunduh.
-- `https://<subdomain>/<ADMIN_PATH>` meminta login + 2FA; `/admin` (jika bukan path yang dipakai) 404.
+- `https://<subdomain>/<ADMIN_PATH>` meminta email dan kata sandi tanpa 2FA; `/admin` (jika bukan path yang dipakai) 404.
 - Unggah PDF 9 MB berhasil, 11 MB ditolak dengan pesan jelas.
 - URL langsung ke file di `storage/` tidak bisa dibuka; `/berkas/dokumen/{id}` untuk dokumen non-publik 404.
 - Halaman publik tetap cepat saat `ticketing` sedang dipakai.

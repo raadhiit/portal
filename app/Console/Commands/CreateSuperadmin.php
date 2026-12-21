@@ -36,13 +36,13 @@ class CreateSuperadmin extends Command
 
         // Make sure the role exists even if the seeder has not run yet.
         if (! Role::where('name', 'superadmin')->exists()) {
-            $this->callSilently('db:seed', ['--class' => RolePermissionSeeder::class, '--force' => true]);
+            app(RolePermissionSeeder::class)->run(seedLocalAdmin: false);
         }
 
         User::create(['name' => $name, 'email' => $email, 'password' => $password, 'is_active' => true])
             ->assignRole('superadmin');
 
-        $this->info("Superadmin $email dibuat. 2FA akan diminta saat login pertama.");
+        $this->info("Superadmin $email dibuat.");
 
         return self::SUCCESS;
     }

@@ -65,8 +65,6 @@ class UserResource extends Resource
                 TextColumn::make('email')->searchable(),
                 TextColumn::make('roles.name')->label('Peran')->badge(),
                 IconColumn::make('is_active')->label('Aktif')->boolean(),
-                IconColumn::make('app_authentication_secret')->label('2FA')->boolean()
-                    ->getStateUsing(fn (User $record) => filled($record->app_authentication_secret)),
             ])
             ->recordActions([
                 EditAction::make(),

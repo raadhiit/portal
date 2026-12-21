@@ -3,7 +3,6 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
-use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -30,7 +29,6 @@ class AdminPanelProvider extends PanelProvider
             ->path(config('portal.admin_path'))
             ->brandName(fn () => config('app.name'))
             ->login(Login::class)
-            ->multiFactorAuthentication([AppAuthentication::make()->recoverable()], isRequired: true)
             ->colors([
                 'primary' => Color::hex('#0E4463'),
             ])

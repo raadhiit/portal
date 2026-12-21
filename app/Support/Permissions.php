@@ -17,6 +17,7 @@ class Permissions
             'roles' => $full,
             'apps' => $full,
             'entities' => $full,
+            'employees' => $full,
             'site_settings' => $full,
             'audit_logs' => ['view'],
             'announcements' => $full,

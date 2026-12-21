@@ -16,7 +16,7 @@ php artisan serve
 ```
 
 - Situs publik: `/`, `/pengumuman`, `/hr-policy`. Admin: `/<ADMIN_PATH>` (bukan `/admin`).
-- Login admin meminta 2FA (aplikasi authenticator). Pengguna tanpa 2FA diarahkan ke set-up saat login pertama; simpan kode pemulihan.
+- Login admin menggunakan email dan kata sandi tanpa 2FA di semua lingkungan.
 - Jangan jalankan `storage:link`. Ikon aplikasi dan logo ada di `public/uploads/`, PDF dan lampiran di `storage/app/private`.
 
 ## Seeding
@@ -30,7 +30,7 @@ php artisan serve
 ## Perintah artisan
 
 - `portal:create-superadmin {email} {--name=}`: membuat superadmin. Sandi selalu ditanya (min. 12 karakter), tidak ada sandi bawaan.
-- `portal:reset-2fa {email} {--force}`: menghapus rahasia 2FA dan kode pemulihan pengguna (HP hilang, kode pemulihan habis). Pengguna diminta set-up 2FA lagi saat login berikutnya. Minta konfirmasi kecuali `--force`; tercatat di audit log. Verifikasi identitas orangnya sebelum menjalankan ini.
+- `portal:reset-2fa {email} {--force}`: menghapus rahasia 2FA dan kode pemulihan pengguna (HP hilang, kode pemulihan habis). Minta konfirmasi kecuali `--force`; tercatat di audit log. Verifikasi identitas orangnya sebelum menjalankan ini.
 
 ## Aturan yang dijaga aplikasi
 

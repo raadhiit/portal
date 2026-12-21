@@ -10,7 +10,7 @@ class ResetTwoFactor extends Command
 {
     protected $signature = 'portal:reset-2fa {email : Email of the user} {--force : Skip confirmation}';
 
-    protected $description = 'Remove a user\'s 2FA secret and recovery codes; they must set up 2FA again at next login.';
+    protected $description = 'Remove a user\'s 2FA secret and recovery codes.';
 
     public function handle(): int
     {
@@ -31,7 +31,7 @@ class ResetTwoFactor extends Command
             'changes' => ['two_factor' => 'reset via artisan'], 'created_at' => now(),
         ]);
 
-        $this->info("2FA {$user->email} direset. Pengguna diminta set-up ulang saat login berikutnya.");
+        $this->info("2FA {$user->email} direset.");
 
         return self::SUCCESS;
     }

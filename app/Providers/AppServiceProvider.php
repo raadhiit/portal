@@ -7,6 +7,7 @@ use App\Models\AnnouncementAttachment;
 use App\Models\Document;
 use App\Models\DocumentCategory;
 use App\Models\DocumentVersion;
+use App\Models\Employee;
 use App\Models\Entity;
 use App\Models\PortalApp;
 use App\Models\SiteSetting;
@@ -30,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ([
             User::class, Role::class, PortalApp::class, Entity::class, SiteSetting::class,
-            Announcement::class, AnnouncementAttachment::class,
+            Employee::class, Announcement::class, AnnouncementAttachment::class,
             Document::class, DocumentCategory::class, DocumentVersion::class,
         ] as $model) {
             $model::observe(AuditObserver::class);

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\Auth\Login;
-use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Livewire;
@@ -82,31 +81,19 @@ class LocalizationTest extends TestCase
             ->assertFailed();
     }
 
-    public function test_login_and_2fa_screens_have_no_raw_keys_or_english(): void
+    public function test_login_error_is_localized(): void
     {
         Filament::setCurrentPanel(Filament::getPanel('admin'));
-        $u = $this->user('superadmin', ['email' => 'a@example.com']);
-        $u->saveAppAuthenticationSecret(AppAuthentication::make()->generateSecret());
+        $this->user('superadmin', ['email' => 'a@example.com']);
 
         $bad = Livewire::test(Login::class)->fillForm(['email' => 'a@example.com', 'password' => 'salah-salah'])
             ->call('authenticate');
         $this->assertStringContainsString('Kredensial', $bad->html());
-
-        $challenge = Livewire::test(Login::class)->fillForm(['email' => 'a@example.com', 'password' => 'password-1234567'])
-            ->call('authenticate');
-        $html = $challenge->html();
-        $this->assertStringContainsString('Verifikasi identitas Anda', $html);
-        $this->assertStringContainsString('Masukkan kode 6 digit dari aplikasi authenticator', $html);
-        $this->assertStringNotContainsString('authenticatorp', $html);
-
-        $wrong = $challenge->fillForm(['code' => '000000'])->call('authenticate')->html();
-        $this->assertStringContainsString('Kode wajib diisi', strip_tags($wrong)); // sentence-case, no raw key
     }
 
     public function test_cms_forms_render_without_raw_translation_keys(): void
     {
         $su = $this->user('superadmin');
-        $su->saveAppAuthenticationSecret(AppAuthentication::make()->generateSecret());
         $this->actingAs($su);
         $path = '/'.config('portal.admin_path');
 

@@ -35,15 +35,6 @@ class AdminTest extends TestCase
         Filament::setCurrentPanel(Filament::getPanel('admin'));
     }
 
-    /** User that already finished 2FA set-up, so panel routes are reachable. */
-    private function adminUser(string $role, array $attrs = []): User
-    {
-        $u = $this->user($role, $attrs);
-        $u->saveAppAuthenticationSecret(AppAuthentication::make()->generateSecret());
-
-        return $u;
-    }
-
     private function adminUrl(string $path = ''): string
     {
         return '/'.config('portal.admin_path').$path;
@@ -64,7 +55,7 @@ class AdminTest extends TestCase
         foreach (range(1, 3) as $i) {
             $this->announcement(['is_featured' => true]);
         }
-        $this->actingAs($this->adminUser('hr_editor'));
+        $this->actingAs($this->user('hr_editor'));
 
         Livewire::test(CreateAnnouncement::class)
             ->fillForm($this->featuredForm())
@@ -80,7 +71,7 @@ class AdminTest extends TestCase
         $this->announcement(['is_featured' => true, 'expires_at' => now()->subDay()]);
         $mine = $this->announcement(['is_featured' => true]);
         $this->announcement(['is_featured' => true]);
-        $this->actingAs($this->adminUser('hr_editor'));
+        $this->actingAs($this->user('hr_editor'));
 
         // 2 active + this one = 3: allowed, also when re-saving an already featured record.
         Livewire::test(CreateAnnouncement::class)
@@ -93,7 +84,7 @@ class AdminTest extends TestCase
 
     public function test_hr_editor_cannot_open_superadmin_resources(): void
     {
-        $hr = $this->adminUser('hr_editor');
+        $hr = $this->user('hr_editor');
 
         foreach (['users', 'roles', 'portal-apps', 'entities', 'site-settings', 'audit-logs'] as $slug) {
             $this->actingAs($hr)->get($this->adminUrl("/$slug"))->assertForbidden();
@@ -105,7 +96,7 @@ class AdminTest extends TestCase
 
     public function test_superadmin_can_open_every_resource(): void
     {
-        $su = $this->adminUser('superadmin');
+        $su = $this->user('superadmin');
 
         foreach (['users', 'roles', 'portal-apps', 'entities', 'site-settings', 'audit-logs', 'announcements', 'documents', 'document-categories'] as $slug) {
             $this->actingAs($su)->get($this->adminUrl("/$slug"))->assertOk();
@@ -114,7 +105,7 @@ class AdminTest extends TestCase
 
     public function test_audit_logs_and_site_settings_cannot_be_created_or_deleted_even_by_superadmin(): void
     {
-        $this->actingAs($this->adminUser('superadmin'));
+        $this->actingAs($this->user('superadmin'));
 
         $this->assertFalse(AuditLogResource::canCreate());
         $this->assertFalse(SiteSettingResource::canCreate());
@@ -148,11 +139,28 @@ class AdminTest extends TestCase
         $this->actingAs($su)->get($this->adminUrl('/announcements'))->assertForbidden();
     }
 
-    public function test_mfa_is_required_before_any_panel_page(): void
+    public function test_password_login_opens_panel_without_setup(): void
     {
-        $this->actingAs($this->user('superadmin')); // no 2FA secret yet
+        $this->assertPasswordLogin($this->user('superadmin'));
+    }
 
-        $this->get($this->adminUrl('/announcements'))->assertRedirectContains('multi-factor-authentication/set-up');
+    public function test_password_login_skips_challenge_for_previously_enrolled_users(): void
+    {
+        $user = $this->user('hr_editor');
+        $user->saveAppAuthenticationSecret(AppAuthentication::make()->generateSecret());
+
+        $this->assertPasswordLogin($user);
+    }
+
+    private function assertPasswordLogin(User $user): void
+    {
+        Livewire::test(Login::class)
+            ->fillForm(['email' => $user->email, 'password' => 'password-1234567'])
+            ->call('authenticate')
+            ->assertHasNoFormErrors();
+
+        $this->assertAuthenticatedAs($user);
+        $this->get($this->adminUrl('/announcements'))->assertOk();
     }
 
     public function test_default_admin_path_is_not_served(): void
@@ -165,7 +173,7 @@ class AdminTest extends TestCase
     public function test_login_is_throttled_after_five_attempts_per_email(): void
     {
         RateLimiter::clear('x');
-        $this->adminUser('superadmin', ['email' => 'boss@example.com']);
+        $this->user('superadmin', ['email' => 'boss@example.com']);
 
         $page = Livewire::test(Login::class)->fillForm(['email' => 'boss@example.com', 'password' => 'salah-salah-salah']);
         foreach (range(1, 5) as $i) {
@@ -205,7 +213,7 @@ class AdminTest extends TestCase
 
     public function test_app_icon_rules(): void
     {
-        $this->actingAs($this->adminUser('superadmin'));
+        $this->actingAs($this->user('superadmin'));
         $base = ['name' => 'ERP', 'url' => 'https://erp.example.com', 'sort_order' => 0, 'is_active' => true];
         $create = fn (array $data) => Livewire::test(ManagePortalApps::class)
             ->callAction(TestAction::make('create'), $base + $data);
@@ -224,7 +232,7 @@ class AdminTest extends TestCase
 
     public function test_app_url_must_be_http_or_https(): void
     {
-        $this->actingAs($this->adminUser('superadmin'));
+        $this->actingAs($this->user('superadmin'));
 
         foreach (['javascript:alert(1)', 'ftp://x.test/a', 'data:text/html,x'] as $bad) {
             Livewire::test(ManagePortalApps::class)
@@ -235,7 +243,7 @@ class AdminTest extends TestCase
 
     public function test_document_pdf_rules(): void
     {
-        $this->actingAs($this->adminUser('hr_editor'));
+        $this->actingAs($this->user('hr_editor'));
         $cat = DocumentCategory::create(['name' => 'K', 'slug' => 'k', 'icon_key' => 'file']);
         $form = fn (UploadedFile $f) => [
             'title' => 'Kebijakan', 'category_id' => $cat->id, 'is_public' => true, 'is_published' => true,
