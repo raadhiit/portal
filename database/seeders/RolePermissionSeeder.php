@@ -23,8 +23,10 @@ class RolePermissionSeeder extends Seeder
         $superadmin = Role::findOrCreate('superadmin', 'web');
 
         $hr = Role::findOrCreate('hr_editor', 'web');
-        $hr->syncPermissions(collect(Permissions::HR_RESOURCES)
-            ->flatMap(fn ($r) => array_map(fn ($a) => "$r.$a", Permissions::ACTIONS))->all());
+        if ($hr->wasRecentlyCreated || ! app()->isProduction()) {
+            $hr->syncPermissions(collect(Permissions::HR_RESOURCES)
+                ->flatMap(fn ($r) => array_map(fn ($a) => "$r.$a", Permissions::ACTIONS))->all());
+        }
 
         $password = config('portal.local_superadmin_password');
         if ($seedLocalAdmin && app()->environment('local') && filled($password)) {

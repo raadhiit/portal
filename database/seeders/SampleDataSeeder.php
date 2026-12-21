@@ -18,6 +18,10 @@ class SampleDataSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            throw new \RuntimeException('Data contoh hanya untuk lingkungan lokal dan pengujian.');
+        }
+
         SiteSetting::current()->update([
             'site_name' => 'Portal Karyawan Gandasari',
             'hr_contact_email' => 'hr@example.com',

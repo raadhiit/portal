@@ -24,7 +24,7 @@ class SiteSetting extends Model
     {
         return static::first() ?? static::create([
             'site_name' => 'Portal Karyawan Gandasari',
-            'hr_contact_email' => 'hr@example.com',
+            'hr_contact_email' => '',
         ]);
     }
 

@@ -26,6 +26,10 @@ Status: draft. Fakta di bawah diverifikasi dari akun hosting pada 2026-12-16.
 4. Aktifkan ekstensi `opcache`.
 
 ## Instalasi pertama (SSH)
+Unggah `employees.csv` ke `~/portal-app/storage/app/private/employees.csv` lewat SFTP atau cPanel. File ini diabaikan Git. Jangan taruh di folder publik. Impor CSV ini sudah cukup untuk direktori, jadi lewati impor SQL terpisah. Setelah impor, seluruh kontak dapat ditelusuri di halaman publik `/direktori`.
+
+Jika data PT, kategori, dan aplikasi sudah disetujui, unggah juga `portal.json` ke folder privat yang sama (format di README). Jika belum, isi lewat CMS.
+
 Di sesi SSH, gunakan jalur PHP lengkap supaya CLI memakai PHP 8.4:
 ```
 cd ~/portal-app
@@ -33,12 +37,16 @@ cd ~/portal-app
 cp .env.example .env     # lalu isi APP_URL (https), DB_*, ADMIN_PATH; APP_ENV=production, APP_DEBUG=false
 /opt/alt/php84/usr/bin/php artisan key:generate
 /opt/alt/php84/usr/bin/php artisan migrate --force
+/opt/alt/php84/usr/bin/php artisan db:seed --force
+read -r -p "Email admin: " admin_email
+/opt/alt/php84/usr/bin/php artisan portal:create-superadmin "$admin_email"
 /opt/alt/php84/usr/bin/php artisan config:cache && /opt/alt/php84/usr/bin/php artisan route:cache && /opt/alt/php84/usr/bin/php artisan view:cache
 ```
 - **Jangan** jalankan `storage:link` (tidak dipakai).
 - `storage/` dan `bootstrap/cache/` harus bisa ditulis oleh akun.
 - Buat folder `public/uploads/` dan pastikan bisa ditulis.
-- Superadmin pertama dibuat lewat perintah artisan buatan BE (dokumentasikan di README).
+- Masukkan email admin, nama, dan kata sandi saat diminta.
+- Pastikan jumlah karyawan sesuai sumber. Bila CSV tidak tersedia, seeder memberi peringatan dan melewati impor. Setelah impor berhasil, keluarkan berkas impor dari server agar data yang dihapus admin tidak masuk lagi saat seeding berikutnya.
 - `public/.user.ini`:
   ```
   upload_max_filesize=10M

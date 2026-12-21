@@ -23,9 +23,28 @@ php artisan serve
 
 | Perintah | Isi |
 |---|---|
-| `php artisan db:seed` | Role (`superadmin`, `hr_editor`) dan semua permission. Contoh data (5 PT, 5 kategori, 6 aplikasi, 6 pengumuman, dokumen) hanya jika `APP_ENV` bukan `production`. |
-| `php artisan db:seed --class=RolePermissionSeeder` | Hanya role/permission (aman dijalankan di produksi, idempoten). |
-| `php artisan db:seed --class=SampleDataSeeder` | Contoh data saja (placeholder, ganti dengan konten resmi). |
+| `php artisan db:seed` | Menjalankan `ProductionSeeder` saat `APP_ENV=production`. Data contoh hanya untuk `local` dan `testing`. |
+| `php artisan db:seed --class=RolePermissionSeeder` | Role dan izin. Akun bawaan hanya dibuat di lokal bila `LOCAL_SUPERADMIN_PASSWORD` diisi. |
+| `php artisan db:seed --class=SampleDataSeeder` | Data contoh, ditolak di luar lokal dan pengujian. |
+
+### Instalasi produksi
+
+Pastikan `APP_ENV=production` dan `APP_DEBUG=false`. Jalankan `php artisan migrate --force`, lalu `php artisan db:seed --force`. Seeder membuat role, izin, dan pengaturan portal dengan kontak HR kosong. Izin role HR yang sudah ada tetap dipertahankan. Buat akun pertama lewat `portal:create-superadmin`.
+
+Berkas berikut bersifat opsional dan disimpan di `storage/app/private/` di luar Git.
+
+- `employees.csv` menggunakan UTF-8 tanpa BOM dengan header `nama,email`. Email yang sudah ada dilewati tanpa membedakan huruf besar dan kecil. Format baris yang salah membatalkan transaksi. Untuk impor susulan gunakan `php artisan db:seed --class=EmployeeSeeder --force`.
+- `portal.json` berisi data resmi sesuai format di bawah. Setiap daftar boleh dihilangkan. Urutan mengikuti posisi di daftar. PT dan aplikasi dicocokkan berdasarkan nama, kategori berdasarkan slug nama. Aplikasi baru langsung aktif.
+
+```json
+{
+  "entities": ["Nama PT"],
+  "categories": [{"name": "Nama kategori", "icon": "file"}],
+  "apps": [{"name": "Nama aplikasi", "url": "https://example.com"}]
+}
+```
+
+Gunakan berkas ini untuk pengisian awal. Setelah verifikasi, simpan salinan secara privat di luar server. Jika berkas lama masih tersedia saat seeding ulang, data yang dihapus atau diganti kunci pencocokannya bisa ditambahkan lagi.
 
 ## Perintah artisan
 
